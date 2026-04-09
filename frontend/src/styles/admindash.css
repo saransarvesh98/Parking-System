@@ -1,0 +1,211 @@
+/* MAIN CONTAINER */
+.admin-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  animation: fadeIn 0.8s ease;
+}
+
+.dashboard-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #38bdf8, #818cf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 20px rgba(56, 189, 248, 0.4);
+}
+
+/* AI WIDGETS GRID */
+.ai-dashboard-widgets {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.ai-widget {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-widget h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--text-primary);
+  font-size: 18px;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+}
+
+.chart-container {
+  position: relative;
+  flex-grow: 1;
+  min-height: 250px;
+  width: 100%;
+}
+
+/* ANOMALIES FEED */
+.anomalies-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Custom Scrollbar for feed */
+.anomalies-feed::-webkit-scrollbar {
+  width: 6px;
+}
+.anomalies-feed::-webkit-scrollbar-thumb {
+  background: var(--surface-light);
+  border-radius: 4px;
+}
+
+.anomaly-card {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 4px solid var(--accent-color);
+  animation: slideIn 0.4s ease;
+}
+
+.anomaly-card.high { border-color: var(--warning-color); }
+.anomaly-card.critical { border-color: var(--danger-color); }
+.anomaly-card.low { border-color: var(--success-color); }
+
+.anomaly-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.anomaly-header strong {
+  color: var(--text-primary);
+}
+
+.anomaly-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.no-anomalies {
+  text-align: center;
+  padding: 20px;
+  color: var(--success-color);
+  font-weight: 500;
+}
+
+/* TABLE CONTAINER */
+.admin-dashboard {
+  padding: 25px;
+}
+
+.admin-dashboard h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.admin-dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* HEADER */
+.admin-dashboard thead {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-dashboard th {
+  padding: 15px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ROW */
+.admin-dashboard tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: all 0.2s ease;
+}
+
+.admin-dashboard tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-dashboard tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* CELLS */
+.admin-dashboard td {
+  padding: 16px;
+  text-align: center;
+}
+
+/* STATUS BADGE */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.status-badge.available { background: var(--success-color); color: #fff; }
+.status-badge.reserved { background: var(--warning-color); color: #fff; }
+.status-badge.occupied { background: var(--danger-color); color: #fff; }
+
+/* BUTTONS */
+.admin-dashboard button {
+  margin: 0 4px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: rgba(255,255,255,0.1);
+}
+
+.available-btn:hover:not(:disabled) { background: var(--success-color); border-color: var(--success-color); }
+.reserved-btn:hover:not(:disabled) { background: var(--warning-color); border-color: var(--warning-color); }
+.occupied-btn:hover:not(:disabled) { background: var(--danger-color); border-color: var(--danger-color); }
+
+button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ANIMATIONS */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ai-dashboard-widgets {
+    grid-template-columns: 1fr;
+  }
+}
